@@ -8,8 +8,6 @@ MODULE DEBUG_MOD
   implicit  none
 
   !CREV  Created TDH 04/01/09
-  !CREV  Revised TDH 11/18/09
-  !CREV  added VEDBG unit number for debugging the getvoleq subroutine
 
   TYPE :: DEBUG_INDICATORS
      ! Variables
@@ -27,8 +25,6 @@ MODULE DEBUG_MOD
   logical :: ANY_DEBUG = .false.
 
   integer :: LUDBG = 1 ! Debug report unit number
-  integer :: VEDBG = 3 ! Vol Eq report unit number
-  integer :: LUOUT = 2 ! Ouput report unit number
   TYPE(DEBUG_INDICATORS) DEBUG
 
   end MODULE DEBUG_MOD
