@@ -1529,15 +1529,13 @@ subroutine NVB_RefSpcData(SPCD,SPGRPCD,WDSG,SFTHRD,CF,ERRFLG,&
   FIRST = 1
   LAST = CNT999
   ERRFLG = 0
-  if (SPCD.lt.10) then
-     ERRFLG = 6
-     return
-  end if
   if (SPCD.gt.999) then
      FIRST = CNT999+1
      LAST = TOTSPC
   end if
   DONE = 0
+  ! No species has a code below 10. Use species 999, as for other unknown codes.
+  if (SPCD.lt.10) DONE = -1
   SPGRPCD = 0
   CF = 0
   WDSG = 0

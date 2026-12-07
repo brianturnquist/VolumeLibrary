@@ -1211,8 +1211,8 @@ subroutine r9dib(stmDib,stemHt,COEFFS)
   if (Ib.eq.1.0) then
      Db = (DBHIB**2-(DBHIB**2-DIB17**2)*&
           &((1-4.5/TOTHT)**P&
-          &-(1-stemHt/TOTHT)**P)/((1-4.5/TOTHT)&
-          &**P-(1-17.3/TOTHT)**P))
+          &-TAPER_POWER(1-stemHt/TOTHT))/((1-4.5/TOTHT)&
+          &**P-TAPER_POWER(1-17.3/TOTHT)))
   end if
   if (It.eq.1.0) then
      Dt = (DIB17**2*(B*(((stemHt-17.3)/&
@@ -1237,6 +1237,20 @@ subroutine r9dib(stmDib,stemHt,COEFFS)
   !      endif
 
   return
+
+contains
+
+  ! BASE**p, or zero when the power is below the normal real range and would
+  ! trap. This is the same test as in R9HT.
+  real function TAPER_POWER(BASE)
+    real, intent(in) :: BASE
+
+    TAPER_POWER = 0.0
+    if (BASE.gt.0.0.and.p.gt.0.0) then
+       if (dble(p)*log(dble(BASE)).lt.log(dble(tiny(BASE)))) return
+    end if
+    TAPER_POWER = BASE**p
+  end function TAPER_POWER
 end
   !_______________________________________________________________________
 

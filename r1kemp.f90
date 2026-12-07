@@ -402,6 +402,8 @@ subroutine R1KEMP(VOLEQ,HTTOT,DBHOB,VOL,LIVE,PROD,TLOGS,errflag)
 
   !      IF (KLASS .LE. 2 .OR. KLASS .EQ. 8) NONSAW = IDEF
   !      nonsaw = idef
+  ! No defect is supplied, so all of the gross cubic volume is sawlog volume.
+  NONSAW = 0
   if (NONSAW .gt.100) NONSAW = 100
   CBSAW = CBGRS - NONSAW / 100.0 * CBGRS
 
