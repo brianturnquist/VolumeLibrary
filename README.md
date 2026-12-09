@@ -6,11 +6,17 @@ This repository is a fork of the USDA Forest Service [National Volume Estimator 
 
 ## How it differs from the official library
 
-The fork is the official library's `master` branch as of commit `7ce1fd5` (28 September 2026), with one change. All 130 Fortran source files have been converted from fixed-form `.f` and `.for` to free-form `.f90`, and the include files (`.inc`) have been rewritten in free form under their existing names. The Intel Visual Fortran build files (`comp*.bat` and `vollib/vollib.vfproj`) were updated to the new file names. mFVS does not use them: it compiles the NVEL routines it needs with gfortran as part of each FVS variant. [readme.txt](readme.txt) is kept unchanged from the official library.
+The fork is the official library's `master` branch as of commit `7ce1fd5` (28 September 2026), with these changes:
+
+- **Free-form source.** All 130 Fortran source files have been converted from fixed-form `.f` and `.for` to free-form `.f90`. The include files (`.inc`) are in free form under their existing names. The Intel Visual Fortran build files (`comp*.bat` and `vollib/vollib.vfproj`) use the new file names, but mFVS does not use them. It compiles the routines it needs with gfortran.
+- **Faster number parsing.** `digitread_mod.f90` reads and writes short numeric fields without formatted I/O.
+- **Bug fixes.** Bugs 6, 49, 51, 52 and 53 in the mFVS [FOUND_BUGS.md](https://github.com/brianturnquist/mFVS/blob/main/FOUND_BUGS.md) are repaired here.
+
+[readme.txt](readme.txt) is kept unchanged from the official library.
 
 ## Same results
 
-The conversion is meant to change the form of the code, not its results. It is checked through the mFVS regression tests. Built with this fork, 22 of the 24 FVS variants produce output identical to mFVS's pre-modernization reference. That reference used an earlier NVEL commit (`3854807`), so the comparison also covers the official library's fixes from August and September 2026. The BC and ON variants cannot be checked yet (see the mFVS [FOUND_BUGS.md](https://github.com/brianturnquist/mFVS/blob/main/FOUND_BUGS.md)). NVEL routines that FVS does not call, such as the stand-alone DLL entry points, are not covered by these tests.
+Apart from the bug fixes, the changes are meant to leave results the same. They are checked through the mFVS regression tests. NVEL routines that FVS does not call, such as the stand-alone DLL entry points, are not covered by those tests.
 
 ## Files that mFVS does not compile
 
