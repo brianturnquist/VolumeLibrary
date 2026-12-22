@@ -102,6 +102,17 @@ subroutine GETVOLEQ(REGN,FORST,DIST,SPEC,PROD,VOLEQ,ERRFLAG)
 
   return
   end subroutine GETVOLEQ
+  !--------------------------------------------
+subroutine FSVegGETVOLEQ(REGN,FORST,DIST,SPEC,PROD,VOLEQ,ERRFLAG)
+  character(len=2)  :: FORST,PROD,DIST
+  character(len=10) :: VOLEQ
+  character(len=2)  :: VAR
+  integer :: SPEC,ERRFLAG,REGN
+  VAR = '  '
+  call VOLEQDEF(VAR,REGN,FORST,DIST,SPEC,PROD,VOLEQ,ERRFLAG)
+
+  return
+end subroutine FSVegGETVOLEQ
 
   !    GETVOLEQ     - subroutine
 

@@ -140,6 +140,10 @@ subroutine VERNUM(VERSION)
   !20260415 Fix nsvb.f divided by zero problem
   !20260729 Bug fix for cor_ws JSP index error in f_west.f, added species mapping in r8init.f for merch height calc,
   !         and bug fix for R6 32 foot Behr equation butt log cubic volume formula in r6vol1.f
+  !20260908 Modified nsvb.f for ctype = B biomass calculation when topwood is not calculeted.
+  !20261201 Modified VOLINITNVB for biomass adjustment based on merch volume for cruise VOLEQ
+  !20261208 Modified nsvb.f for topwood log olume calculation to have merch height greater than min merch length.
+  !20261210 Modified r9ht subroutine to avoid the number Y is off the limit
 
   !...  Contains the volume library version number
   !...  This is simply the date of the latest release/version
@@ -169,7 +173,7 @@ subroutine VERNUM(VERSION)
   !   15    FORMAT (A)
   !        END IF
 
-  VERSION = 20260729
+  VERSION = 20261210
   return
   end subroutine VERNUM
 
@@ -201,7 +205,7 @@ subroutine VERNUM2(VERSION)
   !   15    FORMAT (A)
   !        END IF
 
-  VERSION = 20260729
+  VERSION = 20261210
   return
   end subroutine VERNUM2
 
@@ -221,7 +225,7 @@ subroutine VERNUM_F(VERSION)
   ! Variables
   integer :: VERSION
 
-  VERSION = 20260729
+  VERSION = 20261210
 
   print     '(I8)', VERSION
   return
@@ -234,6 +238,6 @@ subroutine vernum_r(version)
 
   ! Variables
   integer :: version
-  version = 20260729
+  version = 20261210
   return
   end subroutine vernum_r

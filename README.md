@@ -6,11 +6,11 @@ This repository is a fork of the USDA Forest Service [National Volume Estimator 
 
 ## How it differs from the official library
 
-The fork is the official library's `master` branch as of commit `7ce1fd5` (28 September 2026), with these changes:
+The fork is the official library's `master` branch as of commit `8ab71d4` (release 20261210, 10 December 2026), the version that FVS uses. That release is ported except its R9HT change, which the fork's own guard (bug 6) already covers. The fork has these changes:
 
 - **Free-form source.** All 130 Fortran source files have been converted from fixed-form `.f` and `.for` to free-form `.f90`. The include files (`.inc`) are in free form under their existing names. The Intel Visual Fortran build files (`comp*.bat` and `vollib/vollib.vfproj`) use the new file names, but mFVS does not use them. It compiles the routines it needs with gfortran.
 - **Faster number parsing.** `digitread_mod.f90` reads and writes short numeric fields without formatted I/O.
-- **Bug fixes.** Bugs 6, 49, 51, 52 and 53 in the mFVS [FOUND_BUGS.md](https://github.com/brianturnquist/mFVS/blob/main/FOUND_BUGS.md) are repaired here.
+- **Bug fixes.** Bugs 6, 49, 51, 52, 53 and 179 in the mFVS [FOUND_BUGS.md](https://github.com/brianturnquist/mFVS/blob/main/FOUND_BUGS.md) are repaired here.
 
 [readme.txt](readme.txt) is kept unchanged from the official library.
 
@@ -40,7 +40,7 @@ Every source file has been renamed, so git cannot merge later changes from the o
 ```sh
 git remote add upstream https://github.com/FMSC-Measurements/VolumeLibrary.git
 git fetch upstream
-git log --oneline 7ce1fd5..upstream/master
+git log --oneline 8ab71d4..upstream/master
 ```
 
 ## Contributing, security and license

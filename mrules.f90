@@ -364,7 +364,9 @@ subroutine MRULES(REGN,FORST,VOLEQ,DBHOB,COR,EVOD,OPT,MAXLEN,&
         end if
      end if
      if (MTOPS.le.0.0) MTOPS = 4.0
-     TRIM = 0.5
+     !TRIM = 0.5
+     !changed to 0.3 to make it same as R9 trim (2026/09/16)
+     TRIM = 0.3
      if (STUMP.le.0.0) then
         if (PROD.eq.'01') then
            STUMP = 1.0

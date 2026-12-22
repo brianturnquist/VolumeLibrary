@@ -92,6 +92,8 @@ subroutine R9LOGS(SAWHT, PLPHT, STUMP, MINLEN, MAXLEN, TRIM,&
         call R9LOGLEN(ILOG, JLOG, NOLOGP, MINLEN, MAXLEN, TRIM,&
              &LOGLEN, LEFTOV, ERRFLG)
         if (ERRFLG .ne.0) return
+        !NOLOGP may be changed because of LEFTOV added, so reset it (20260921)
+        NOLOGP = JLOG
         if (DEBUG%MODEL) then
            write  (LUDBG, 200)'LMERCH  NOLOGP LLEN(1) LLEN(TOP)'&
                 &//' LEFTOV'

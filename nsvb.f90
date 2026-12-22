@@ -437,7 +437,7 @@ subroutine NVBC(REGN,FORST,DIST,VOLEQ,DBHOB,HTTOT,MTOPP,MTOPS,&
   end if
   if (HT2PRD.lt.HTsaw) HT2PRD = HTsaw
   LMERCH = HT2PRD - HTsaw
-  if (LMERCH.ge.MINLENT) then
+  if (LMERCH.ge.MINLENT.and.HT2PRD.gt.(MERCHL+STUMP+TRIM)) then
      NUMSEG = 0
      !Added max number of logs (20) check (20250626)
      if ((LMERCH/(MAXLEN+TRIM)).gt.20) then
@@ -472,6 +472,14 @@ subroutine NVBC(REGN,FORST,DIST,VOLEQ,DBHOB,HTTOT,MTOPP,MTOPS,&
      Vtwib = Vmrchib - Vsawib
      Vtwob = Vmrchob - Vsawob
      Vtwbk = Vtwob - Vtwib
+  else
+     !when topwood is not calculated, set to 0
+     if (CTYPE.eq.'B') then
+        Vtwib2 = 0.0
+        Vtwob2 = 0.0
+        Vtwbk2 = 0.0
+        HTmrch = HT1PRD
+     end if
   end if
   if (HT2PRD.le.0) HT2PRD = HTmrch
   call CalcRatio(HTTOT,HTmrch,RatioEQ,a,b,Rmrch)
@@ -1561,7 +1569,7 @@ subroutine NVB_RefSpcData(SPCD,SPGRPCD,WDSG,SFTHRD,CF,ERRFLG,&
      SPDRYWF = WDBKWT(DONE,10)
   else
      ! no species match, use species 999 for calc
-     ERRFLG = 6
+     !ERRFLG = 6
      SFTHRD = WDBKWT(CNT999,2)
      SPGRPCD = WDBKWT(CNT999,3)
      WDSG = WDBKWT(CNT999,4)

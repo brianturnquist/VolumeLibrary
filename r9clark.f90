@@ -1013,11 +1013,10 @@ subroutine r9cuft(cfVol,COEFFS,lowrHt,&
   W = (c+e/dbhib**3)/(1-G)
   X = (1.0-4.5/totht)**p
   !To avoid the Y is less and 2^-126 (YW 2023/06/12)
-  if ((1.0-17.3/totht).lt.0.005748.and.p.gt.14) then
-     Y = 0
-  else
-     Y = (1.0-17.3/totht)**p
-  end if
+  ! The 2023 test (base below 0.005748 and p above 14) missed underflows
+  ! for p up to 14 and for the R8 coefficients with p above 19.5. Use the
+  ! same range test as R9HT and R9DIB.
+  Y = POWER_TERM(1.0-17.3/totht, 1.0)
   Z = (dbhib**2-dib17**2)/(X-Y)
   T = dbhib**2 - Z * X
   L1 = max(lowrHt,0.0)
@@ -1080,12 +1079,9 @@ subroutine r9cuft(cfVol,COEFFS,lowrHt,&
   end if
   if (I2.gt.0.and.I3.gt.0) then
      !to avoid number (1-U2/totHt)**p off limit (YW 2023/06/12)
-     if ((1-U2/totHt).lt.0.005748.and.p.gt.14) then
-        V2 = T*(U2-L2)+Z*((1-L2/totHt)**p*(totHt-L2))/(p+1)
-     else
-        V2 = T*(U2-L2)+Z*((1-L2/totHt)**p*(totHt-L2)&
-             &-(1-U2/totHt)**p*(totHt-U2))/(p+1)
-     end if
+     ! Both terms, and their products with the lengths, are range-tested.
+     V2 = T*(U2-L2)+Z*(POWER_TERM(1-L2/totHt,totHt-L2)&
+          &-POWER_TERM(1-U2/totHt,totHt-U2))/(p+1)
   end if
   if (I4.gt.0) then
      V3 = dib17**2*(b*(U3-L3)-b*((U3-17.3)**2-(L3-17.3)**2)&
@@ -1110,6 +1106,25 @@ subroutine r9cuft(cfVol,COEFFS,lowrHt,&
   end if
 
   return
+
+contains
+
+  ! BASE**p*LEN, or zero when the power or the product is below the normal
+  ! real range and would trap. The range test runs in double precision so it
+  ! cannot underflow itself. Every normal-range result is the original
+  ! real expression; a vanishing term is zero, as in R9HT and R9DIB.
+  real function POWER_TERM(BASE, LEN)
+    real, intent(in) :: BASE, LEN
+    double precision :: LOGTERM
+
+    POWER_TERM = 0.0
+    if (BASE.gt.0.0.and.p.gt.0.0) then
+       LOGTERM = dble(p)*log(dble(BASE))
+       if (LEN.gt.0.0) LOGTERM = LOGTERM + min(0.0d0, log(dble(LEN)))
+       if (LOGTERM.lt.log(dble(tiny(BASE)))) return
+    end if
+    POWER_TERM = BASE**p*LEN
+  end function POWER_TERM
   end subroutine R9CUFT
   !_______________________________________________________________________
 

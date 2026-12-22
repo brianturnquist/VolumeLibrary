@@ -1004,7 +1004,8 @@ subroutine VOLINITNVB(REGN,FORST,VOLEQ,MTOPP,MTOPS,STUMP,DBHOB,&
      Rprim = 1
      Rwood = 1
      if (WtMerchStem.gt.0) Rprim = WtPrim/WtMerchStem
-     WtMstemNVB = GRNBIO(6)+GRNBIO(7)+GRNBIO(8)+GRNBIO(9)
+     WtMstemNVB = GRNBIO(6)+GRNBIO(7)  !+GRNBIO(8)+GRNBIO(9)
+     if (WtTW.gt.0.0) WtMstemNVB = WtMstemNVB + GRNBIO(8)+GRNBIO(9)
      Vfactor = 1
      if (WtMstemNVB.gt.0.and.WtMerchStem.gt.0) then
         Vfactor = WtMerchStem/WtMstemNVB
@@ -1023,7 +1024,8 @@ subroutine VOLINITNVB(REGN,FORST,VOLEQ,MTOPP,MTOPS,STUMP,DBHOB,&
      DRYBIO = DRYBIO*Vfactor
      GRNBIO = GRNBIO*Vfactor
      !Reset GRNBIO stem component
-     WtMstmNVBdry = DRYBIO(6)+DRYBIO(7)+DRYBIO(8)+DRYBIO(9)
+     WtMstmNVBdry = DRYBIO(6)+DRYBIO(7) !+DRYBIO(8)+DRYBIO(9)
+     if (WtTW.gt.0.0) WtMstmNVBdry = WtMstmNVBdry+DRYBIO(8)+DRYBIO(9)
      if (VOL(4).gt.0) then
         GRNBIO(6) = WtPrim*Rwood
         GRNBIO(7) = WtPrim*(1.0-Rwood)
@@ -1041,20 +1043,26 @@ subroutine VOLINITNVB(REGN,FORST,VOLEQ,MTOPP,MTOPS,STUMP,DBHOB,&
         DRYBIO(8) = (1.0-Rprim)*WtMstmNVBdry*Rwood
         DRYBIO(9) = (1.0-Rprim)*WtMstmNVBdry*(1.0-Rwood)
      else
+        if (GRNBIO(8).gt.0.or.GRNBIO(9).gt.0) then
+           GRNBIO(10) = GRNBIO(10) + GRNBIO(8)
+           GRNBIO(11) = GRNBIO(11) + GRNBIO(9)
+           DRYBIO(10) = DRYBIO(10) + DRYBIO(8)
+           DRYBIO(11) = DRYBIO(11) + DRYBIO(9)
+        end if
         GRNBIO(8) = 0
         GRNBIO(9) = 0
         DRYBIO(8) = 0
         DRYBIO(9) = 0
      end if
-     if (VOL(15).gt.0) then
-        WtTip = VOL(15)*WF2
-        WtTipDiff = WtTip-GRNBIO(10)-GRNBIO(11)
-        WtTipDiffDry = WtTipDiff/(1.0+MC)
-        GRNBIO(10) = WtTip*Rwood
-        GRNBIO(11) = WtTip*(1.0-Rwood)
-        DRYBIO(10) = GRNBIO(10)/(1.0+MC)
-        DRYBIO(11) = GRNBIO(11)/(1.0+MC)
-     end if
+     !IF(VOL(15).GT.0) THEN
+     !    WtTip = VOL(15)*WF2
+     !    WtTipDiff = WtTip-GRNBIO(10)-GRNBIO(11)
+     !    WtTipDiffDry = WtTipDiff/(1.0+MC)
+     !    GRNBIO(10) = WtTip*Rwood
+     !    GRNBIO(11) = WtTip*(1.0-Rwood)
+     !    DRYBIO(10) = GRNBIO(10)/(1.0+MC)
+     !    DRYBIO(11) = GRNBIO(11)/(1.0+MC)
+     !ENDIF
      !Adjust AGB and main stem total
      GRNBIO(2) = GRNBIO(4)+GRNBIO(6)+GRNBIO(8)+GRNBIO(10)
      GRNBIO(3) = GRNBIO(5)+GRNBIO(7)+GRNBIO(9)+GRNBIO(11)
@@ -1062,6 +1070,8 @@ subroutine VOLINITNVB(REGN,FORST,VOLEQ,MTOPP,MTOPS,STUMP,DBHOB,&
      DRYBIO(3) = DRYBIO(5)+DRYBIO(7)+DRYBIO(9)+DRYBIO(11)
      GRNBIO(1) = GRNBIO(2)+GRNBIO(3)+GRNBIO(12)
      DRYBIO(1) = DRYBIO(2)+DRYBIO(3)+DRYBIO(12)
+     GRNBIO(14) = GRNBIO(12)+GRNBIO(10)+GRNBIO(11)
+     DRYBIO(14) = DRYBIO(12)+DRYBIO(10)+DRYBIO(11)
   end if
   return
 end
